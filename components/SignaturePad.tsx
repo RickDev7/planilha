@@ -7,12 +7,16 @@ interface SignaturePadProps {
   value: string;
   /** Recebe o novo data URL ao terminar um traço, ou "" ao limpar. */
   onChange: (dataUrl: string) => void;
-  /** Salva a assinatura atual de forma permanente. */
-  onSave: () => void;
+  /** Rótulo exibido acima do canvas. */
+  label?: string;
+  /** Texto de ajuda abaixo do canvas (modo sem armazenamento permanente). */
+  hint?: string;
+  /** Salva a assinatura atual de forma permanente (somente funcionário). */
+  onSave?: () => void;
   /** Remove a assinatura permanente salva. */
-  onClearSaved: () => void;
+  onClearSaved?: () => void;
   /** Indica se já existe uma assinatura salva permanentemente. */
-  saved: boolean;
+  saved?: boolean;
 }
 
 /**
@@ -23,10 +27,13 @@ interface SignaturePadProps {
 export function SignaturePad({
   value,
   onChange,
+  label = "Unterschrift Mitarbeiter",
+  hint = "Mit dem Finger unterschreiben.",
   onSave,
   onClearSaved,
-  saved,
+  saved = false,
 }: SignaturePadProps) {
+  const persistent = Boolean(onSave);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawingRef = useRef(false);
   const lastRef = useRef<{ x: number; y: number } | null>(null);
@@ -134,7 +141,7 @@ export function SignaturePad({
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wide text-neutral-600">
-          Unterschrift Mitarbeiter
+          {label}
         </span>
         <button
           type="button"
@@ -152,32 +159,36 @@ export function SignaturePad({
         onPointerLeave={endDraw}
         className="h-40 w-full touch-none rounded-lg border border-neutral-300 bg-white shadow-sm"
       />
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-xs text-neutral-400">
-          {saved
-            ? "Gespeicherte Unterschrift wird automatisch verwendet."
-            : "Mit dem Finger unterschreiben."}
-        </p>
-        <div className="flex shrink-0 gap-3">
-          {saved && (
+      {persistent ? (
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs text-neutral-400">
+            {saved
+              ? "Gespeicherte Unterschrift wird automatisch verwendet."
+              : hint}
+          </p>
+          <div className="flex shrink-0 gap-3">
+            {saved && onClearSaved && (
+              <button
+                type="button"
+                onClick={onClearSaved}
+                className="text-xs font-medium text-neutral-500 hover:underline"
+              >
+                Gespeicherte löschen
+              </button>
+            )}
             <button
               type="button"
-              onClick={onClearSaved}
-              className="text-xs font-medium text-neutral-500 hover:underline"
+              onClick={onSave}
+              disabled={!hasInk}
+              className="text-xs font-semibold text-kile-copper hover:underline disabled:cursor-not-allowed disabled:text-neutral-300 disabled:no-underline"
             >
-              Gespeicherte löschen
+              Speichern
             </button>
-          )}
-          <button
-            type="button"
-            onClick={onSave}
-            disabled={!hasInk}
-            className="text-xs font-semibold text-kile-copper hover:underline disabled:cursor-not-allowed disabled:text-neutral-300 disabled:no-underline"
-          >
-            Speichern
-          </button>
+          </div>
         </div>
-      </div>
+      ) : (
+        <p className="text-xs text-neutral-400">{hint}</p>
+      )}
     </div>
   );
 }

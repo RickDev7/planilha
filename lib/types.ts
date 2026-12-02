@@ -22,6 +22,8 @@ export interface ServiceSheet {
   fremdpersonalAnzahl: string;
   /** Assinatura do funcionário como imagem PNG (data URL). Vazio se não assinada. */
   assinatura: string;
+  /** Assinatura do cliente (Kunde) nesta folha — PNG data URL. */
+  assinaturaKunde: string;
 }
 
 export type ServiceSheetField = keyof ServiceSheet;

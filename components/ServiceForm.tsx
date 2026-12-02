@@ -83,6 +83,7 @@ export function ServiceForm() {
       ...fields,
       gesamt: prev.gesamt,
       assinatura: prev.assinatura,
+      assinaturaKunde: prev.assinaturaKunde,
     }));
   };
 
@@ -251,13 +252,19 @@ export function ServiceForm() {
         </Section>
 
         <Section title="Unterschrift">
-          <div className="sm:col-span-2">
+          <div className="sm:col-span-2 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <SignaturePad
               value={sheet.assinatura}
               onChange={update("assinatura")}
               onSave={handleSaveSignature}
               onClearSaved={handleClearSavedSignature}
               saved={signatureSaved}
+            />
+            <SignaturePad
+              label="Unterschrift Kunde"
+              value={sheet.assinaturaKunde}
+              onChange={update("assinaturaKunde")}
+              hint="Unterschrift des Kunden für diese Leistung."
             />
           </div>
         </Section>

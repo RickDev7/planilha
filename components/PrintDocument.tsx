@@ -93,12 +93,26 @@ export function PrintDocument({ sheet }: PrintDocumentProps) {
                 <img
                   className="p-sign-img"
                   src={sheet.assinatura}
-                  alt="Unterschrift"
+                  alt="Unterschrift Mitarbeiter"
                 />
               ) : null}
             </div>
             <div className="p-sign-line" />
             <div className="p-sign-label">Unterschrift Mitarbeiter</div>
+          </div>
+          <div className="p-sign-block">
+            <div className="p-sign-space">
+              {sheet.assinaturaKunde ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  className="p-sign-img"
+                  src={sheet.assinaturaKunde}
+                  alt="Unterschrift Kunde"
+                />
+              ) : null}
+            </div>
+            <div className="p-sign-line" />
+            <div className="p-sign-label">Unterschrift Kunde</div>
           </div>
         </div>
       </div>

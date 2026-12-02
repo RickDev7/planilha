@@ -27,6 +27,7 @@ export const EMPTY_SHEET: ServiceSheet = {
   fremdfirma: "",
   fremdpersonalAnzahl: "",
   assinatura: "",
+  assinaturaKunde: "",
 };
 
 /** Chave usada para persistir o rascunho no navegador (offline). */
